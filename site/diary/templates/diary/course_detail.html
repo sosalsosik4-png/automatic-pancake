@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block page_title %}{{ enrollment.course.title }}{% endblock %}
+{% block content %}
+<div class="course-hero" style="background: {{ enrollment.course.cover_color }};">
+  <div>
+    <div class="tiny opacity-75">{{ enrollment.course.code }}</div>
+    <h2>{{ enrollment.course.title }}</h2>
+    <p class="mb-0">{{ enrollment.course.description }}</p>
+  </div>
+  <div class="hero-progress">
+    <div class="tiny" data-i18n="course_progress">Course progress</div>
+    <div class="display-6 fw-bold">{{ percent }}%</div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-6">
+    <div class="neo-panel">
+      <div class="panel-head"><h4 data-i18n="grades">Grades</h4></div>
+      {% for grade in grades %}
+      <div class="list-tile">
+        <div>
+          <div class="fw-semibold">{{ grade.title }}</div>
+          <div class="tiny text-muted">{{ grade.get_grade_type_display }} · {{ grade.graded_at|date:"d.m.Y" }}</div>
+        </div>
+        <span class="grade-pill">{{ grade.score }}/{{ grade.max_score }}</span>
+      </div>
+      {% empty %}
+      <div class="empty-state">No grades</div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="neo-panel mb-4">
+      <div class="panel-head"><h4 data-i18n="assignments">Assignments</h4></div>
+      {% for assignment in assignments %}
+      <a href="{% url 'diary:assignment_detail' assignment.id %}" class="list-tile">
+        <div>
+          <div class="fw-semibold">{{ assignment.title }}</div>
+          <div class="tiny text-muted">{{ assignment.due_date|date:"d.m.Y H:i" }}</div>
+        </div>
+        <i class="bi bi-chevron-right"></i>
+      </a>
+      {% empty %}
+      <div class="empty-state">No assignments</div>
+      {% endfor %}
+    </div>
+    <div class="neo-panel">
+      <div class="panel-head"><h4 data-i18n="recent_attendance">Recent attendance</h4></div>
+      {% for item in attendance %}
+      <div class="list-tile">
+        <div>{{ item.date|date:"d.m.Y" }}</div>
+        <span class="status-pill status-{{ item.status }}">{{ item.get_status_display }}</span>
+      </div>
+      {% empty %}
+      <div class="empty-state">No attendance records</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

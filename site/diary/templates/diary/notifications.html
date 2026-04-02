@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block page_title %}Notifications{% endblock %}
+{% block content %}
+<div class="neo-panel">
+  {% for item in notifications %}
+  <a href="{{ item.link|default:'#' }}" class="list-tile">
+    <div>
+      <div class="fw-semibold">{{ item.title }}</div>
+      <div class="tiny text-muted">{{ item.body }}</div>
+    </div>
+    <div class="tiny">{{ item.created_at|date:"d.m H:i" }}</div>
+  </a>
+  {% empty %}
+  <div class="empty-state">No notifications</div>
+  {% endfor %}
+</div>
+{% endblock %}

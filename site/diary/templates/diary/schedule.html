@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block page_title %}Schedule{% endblock %}
+{% block content %}
+<div class="neo-panel">
+  <div class="schedule-grid">
+    {% for item in schedule_items %}
+    <div class="schedule-card glass">
+      <div class="tiny text-uppercase">{{ item.get_day_of_week_display }}</div>
+      <h4>{{ item.course.code }}</h4>
+      <div class="fw-semibold">{{ item.start_time }} — {{ item.end_time }}</div>
+      <div class="tiny text-muted">{{ item.room }} · {{ item.teacher_name|default:item.course.teacher }}</div>
+    </div>
+    {% empty %}
+    <div class="empty-state">No schedule</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

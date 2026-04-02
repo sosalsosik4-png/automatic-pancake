@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block page_title %}Teacher Panel{% endblock %}
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card glass"><span>Courses</span><strong>{{ courses|length }}</strong></div>
+  <div class="stat-card glass"><span>Assignments</span><strong>{{ assignments_count }}</strong></div>
+  <div class="stat-card glass"><span>Submissions</span><strong>{{ submissions_count }}</strong></div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-5">
+    <div class="neo-panel">
+      <div class="panel-head"><h4>Your courses</h4></div>
+      {% for course in courses %}
+      <div class="list-tile">
+        <div>
+          <div class="fw-semibold">{{ course.code }}</div>
+          <div class="tiny text-muted">{{ course.title }}</div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty-state">No courses</div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="neo-panel">
+      <div class="panel-head"><h4>Recent submissions</h4></div>
+      <div class="table-responsive">
+        <table class="table neo-table">
+          <thead><tr><th>Student</th><th>Assignment</th><th>Time</th><th>File</th></tr></thead>
+          <tbody>
+            {% for sub in recent_submissions %}
+            <tr>
+              <td>{{ sub.student.username }}</td>
+              <td>{{ sub.assignment.title }}</td>
+              <td>{{ sub.submitted_at|date:"d.m.Y H:i" }}</td>
+              <td>{% if sub.file %}<a href="{{ sub.file.url }}">Open</a>{% else %}—{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">No submissions</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

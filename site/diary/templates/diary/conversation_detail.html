@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block page_title %}{{ conversation.title }}{% endblock %}
+{% block content %}
+<div class="neo-panel mb-4">
+  <div class="tiny text-muted">{% for p in conversation.participants.all %}{{ p.username }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+</div>
+
+<div class="message-feed neo-panel mb-4">
+  {% for msg in conversation.messages.all %}
+  <div class="message-bubble {% if msg.sender_id == request.user.id %}mine{% endif %}">
+    <div class="tiny opacity-75">{{ msg.sender.username }} · {{ msg.created_at|date:"d.m H:i" }}</div>
+    <div>{{ msg.body|linebreaksbr }}</div>
+  </div>
+  {% empty %}
+  <div class="empty-state">No messages</div>
+  {% endfor %}
+</div>
+
+<div class="neo-panel">
+  <form method="post">
+    {% csrf_token %}
+    {{ form.body }}
+    <button class="btn neo-btn-primary mt-3" type="submit">Send</button>
+  </form>
+</div>
+{% endblock %}

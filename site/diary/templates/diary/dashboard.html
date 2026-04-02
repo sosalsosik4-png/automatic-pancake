@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card glass floating-card"><span data-i18n="courses">Courses</span><strong>{{ stats.courses }}</strong></div>
+  <div class="stat-card glass floating-card"><span data-i18n="average_grade">Average grade</span><strong>{{ stats.avg_grade }}</strong></div>
+  <div class="stat-card glass floating-card"><span data-i18n="deadlines">Deadlines</span><strong>{{ stats.upcoming }}</strong></div>
+  <div class="stat-card glass floating-card"><span data-i18n="attendance_rate">Attendance rate</span><strong>{{ stats.attendance_rate }}%</strong></div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-xl-8">
+    <div class="neo-panel mb-4">
+      <div class="panel-head"><h4 data-i18n="today_schedule">Today's schedule</h4></div>
+      <div class="row g-3">
+        {% for item in today_schedule %}
+        <div class="col-md-6">
+          <div class="subject-card" style="background: {{ item.course.cover_color }};">
+            <div class="tiny">{{ item.start_time }} — {{ item.end_time }}</div>
+            <h5>{{ item.course.title }}</h5>
+            <div class="tiny">{{ item.room }} · {{ item.teacher_name|default:item.course.teacher }}</div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12"><div class="empty-state" data-i18n="no_classes_today">No classes today</div></div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="neo-panel">
+      <div class="panel-head"><h4 data-i18n="latest_grades">Latest grades</h4></div>
+      <div class="table-responsive">
+        <table class="table neo-table">
+          <thead><tr><th data-i18n="course">Course</th><th data-i18n="task">Task</th><th data-i18n="score">Score</th></tr></thead>
+          <tbody>
+            {% for grade in latest_grades %}
+            <tr>
+              <td>{{ grade.enrollment.course.code }}</td>
+              <td>{{ grade.title }}</td>
+              <td><span class="grade-pill">{{ grade.score }}/{{ grade.max_score }}</span></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3" class="text-muted" data-i18n="no_grades">No grades yet</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="neo-panel mb-4">
+      <div class="panel-head"><h4 data-i18n="upcoming_assignments">Upcoming assignments</h4></div>
+      {% for assignment in upcoming_assignments %}
+      <a href="{% url 'diary:assignment_detail' assignment.id %}" class="list-tile">
+        <div>
+          <div class="fw-semibold">{{ assignment.title }}</div>
+          <div class="tiny text-muted">{{ assignment.course.code }}</div>
+        </div>
+        <div class="tiny">{{ assignment.due_date|date:"d.m H:i" }}</div>
+      </a>
+      {% empty %}
+      <div class="empty-state" data-i18n="no_assignments">No assignments</div>
+      {% endfor %}
+    </div>
+
+    <div class="neo-panel">
+      <div class="panel-head"><h4 data-i18n="announcements">Announcements</h4></div>
+      {% for item in announcements %}
+      <div class="announcement-card">
+        <div class="fw-semibold">{{ item.title }}</div>
+        <div class="tiny text-muted">{% if item.course %}{{ item.course.code }}{% else %}General{% endif %}</div>
+        <p class="mb-0 mt-2">{{ item.body|truncatechars:120 }}</p>
+      </div>
+      {% empty %}
+      <div class="empty-state" data-i18n="no_announcements">No announcements</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

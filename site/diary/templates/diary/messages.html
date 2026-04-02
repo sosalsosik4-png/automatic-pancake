@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block page_title %}Messages{% endblock %}
+{% block content %}
+<div class="row g-4">
+  {% for conv in conversations %}
+  <div class="col-lg-6">
+    <a href="{% url 'diary:conversation_detail' conv.id %}" class="neo-panel conversation-link">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <h4>{{ conv.title }}</h4>
+          <div class="tiny text-muted">{% for p in conv.participants.all %}{{ p.username }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+        </div>
+        <div class="tiny">{{ conv.updated_at|date:"d.m H:i" }}</div>
+      </div>
+      <div class="tiny mt-3 text-muted">{% if conv.messages.last %}{{ conv.messages.last.body|truncatechars:100 }}{% else %}No messages yet{% endif %}</div>
+    </a>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="empty-state">No conversations</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

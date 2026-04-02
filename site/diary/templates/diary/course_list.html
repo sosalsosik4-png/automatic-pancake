@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block page_title %}Courses{% endblock %}
+{% block content %}
+<div class="neo-panel mb-4">
+  <form class="row g-2">
+    <div class="col-md-10"><input type="text" class="form-control neo-input" name="q" value="{{ query }}" placeholder="Search by title or code"></div>
+    <div class="col-md-2"><button class="btn neo-btn-primary w-100" type="submit" data-i18n="search">Search</button></div>
+  </form>
+</div>
+<div class="row g-4">
+  {% for enrollment in enrollments %}
+  <div class="col-lg-4">
+    <a href="{% url 'diary:course_detail' enrollment.course.id %}" class="course-card glass">
+      <div class="course-banner" style="background: {{ enrollment.course.cover_color }};"></div>
+      <div class="course-body">
+        <div class="tiny text-muted">{{ enrollment.course.code }}</div>
+        <h4>{{ enrollment.course.title }}</h4>
+        <p>{{ enrollment.course.description|truncatechars:100 }}</p>
+        <div class="tiny">{{ enrollment.course.teacher|default:"Teacher not set" }}</div>
+      </div>
+    </a>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="empty-state">No courses</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

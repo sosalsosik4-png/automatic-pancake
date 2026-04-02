@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block page_title %}NeoLMS{% endblock %}
+{% block content %}
+<div class="hero glass floating-card">
+  <div class="hero-copy">
+    <span class="hero-badge" data-i18n="hero_badge">Animated student platform</span>
+    <h2 data-i18n="hero_title">A beautiful LMS with dark mode, light mode, languages and modern UX</h2>
+    <p data-i18n="hero_text">Courses, grades, attendance, schedule, tasks, chat, notifications and teacher dashboard in one stylish project.</p>
+    <div class="d-flex gap-2 flex-wrap">
+      <a href="{% url 'accounts:register' %}" class="btn neo-btn-primary btn-lg" data-i18n="start_now">Start now</a>
+      <a href="{% url 'accounts:admin_register' %}" class="btn neo-btn btn-lg" data-i18n="admin_register">Admin registration</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="mini-card glass">
+      <div class="tiny text-muted mb-1" data-i18n="analytics">Analytics</div>
+      <div class="display-6 fw-bold">96%</div>
+      <div class="tiny" data-i18n="student_progress">student progress</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

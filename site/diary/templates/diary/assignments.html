@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block page_title %}Assignments{% endblock %}
+{% block content %}
+<div class="row g-4">
+  {% for assignment in assignments %}
+  <div class="col-lg-6">
+    <div class="neo-panel">
+      <div class="panel-head">
+        <div>
+          <div class="tiny text-muted">{{ assignment.course.code }}</div>
+          <h4 class="mb-0">{{ assignment.title }}</h4>
+        </div>
+        {% if assignment.is_overdue %}<span class="status-pill status-absent">Overdue</span>{% else %}<span class="status-pill status-present">Open</span>{% endif %}
+      </div>
+      <p>{{ assignment.description|truncatechars:160 }}</p>
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="tiny">{{ assignment.due_date|date:"d.m.Y H:i" }}</div>
+        {% if submissions.assignment.id %}{% endif %}
+        <a href="{% url 'diary:assignment_detail' assignment.id %}" class="btn neo-btn-primary">Open</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="empty-state">No assignments</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

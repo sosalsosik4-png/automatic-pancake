@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block page_title %}Attendance{% endblock %}
+{% block content %}
+<div class="row g-4">
+  {% for row in rows %}
+  <div class="col-lg-6">
+    <div class="neo-panel">
+      <div class="panel-head">
+        <div>
+          <h4 class="mb-0">{{ row.enrollment.course.code }} — {{ row.enrollment.course.title }}</h4>
+          <div class="tiny text-muted">{{ row.rate }}%</div>
+        </div>
+        <span class="neo-badge">{{ row.records|length }} recent</span>
+      </div>
+      {% for record in row.records %}
+      <div class="list-tile">
+        <div>{{ record.date|date:"d.m.Y" }}</div>
+        <span class="status-pill status-{{ record.status }}">{{ record.get_status_display }}</span>
+      </div>
+      {% empty %}
+      <div class="empty-state">No records</div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

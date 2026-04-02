@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block page_title %}Register{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="neo-panel form-panel">
+    <h3 class="mb-3" data-i18n="student_register">Student registration</h3>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label" data-i18n="username">Username</label>
+          {{ form.username }}
+          {{ form.username.errors }}
+        </div>
+        <div class="col-12">
+          <label class="form-label" data-i18n="student_id">Student ID</label>
+          {{ form.student_id }}
+          {{ form.student_id.errors }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" data-i18n="password">Password</label>
+          {{ form.password1 }}
+          {{ form.password1.errors }}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" data-i18n="repeat_password">Repeat password</label>
+          {{ form.password2 }}
+          {{ form.password2.errors }}
+        </div>
+      </div>
+      <button class="btn neo-btn-primary mt-4 w-100" type="submit" data-i18n="create_account">Create account</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block page_title %}Login{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="neo-panel form-panel">
+    <h3 class="mb-3" data-i18n="login">Login</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="mb-3"><label class="form-label">Username</label>{{ form.username }}</div>
+      <div class="mb-3"><label class="form-label" data-i18n="password">Password</label>{{ form.password }}</div>
+      <button class="btn neo-btn-primary w-100" type="submit" data-i18n="enter">Enter</button>
+    </form>
+    <div class="tiny mt-3">
+      <a href="{% url 'accounts:register' %}" data-i18n="student_register">Student registration</a> ·
+      <a href="{% url 'accounts:admin_register' %}" data-i18n="admin_register">Admin registration</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
